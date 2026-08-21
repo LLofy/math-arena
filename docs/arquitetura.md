@@ -6,8 +6,8 @@ O Math Arena tem duas partes com responsabilidades bem separadas:
 
 | Parte | Onde vive | Responsabilidade |
 |---|---|---|
-| Servidor de sinalização | `math_arena/main.go` | Manter um registro em memória de salas e repassar mensagens entre os dois navegadores até o P2P existir |
-| Cliente do jogo | `math_arena/static/` | Toda a lógica de partida: telas, geração das contas, pontuação e sincronização via DataChannel |
+| Servidor de sinalização | `main.go` | Manter um registro em memória de salas e repassar mensagens entre os dois navegadores até o P2P existir |
+| Cliente do jogo | `static/` | Toda a lógica de partida: telas, geração das contas, pontuação e sincronização via DataChannel |
 
 Depois que a conexão WebRTC é estabelecida, **o servidor Go deixa de participar da partida**: os dados trafegam direto entre os navegadores. O servidor só continua servindo os arquivos estáticos.
 
@@ -24,7 +24,7 @@ Navegador A (Host)                Servidor Go                Navegador B (Client
       |=========== RTCDataChannel "arena" (P2P direto) ==============|
 ```
 
-## Componentes do servidor (`math_arena/main.go`)
+## Componentes do servidor (`main.go`)
 
 - **`Room`** — struct com `Host` e `Client`, cada um um `*websocket.Conn`.
 - **`rooms map[string]*Room`** — registro global de salas, protegido por `mutex sync.Mutex`.
@@ -34,7 +34,7 @@ Navegador A (Host)                Servidor Go                Navegador B (Client
 
 Ao sair do laço (desconexão), o handler remove a sala do mapa.
 
-## Componentes do cliente (`math_arena/static/js/`)
+## Componentes do cliente (`static/js/`)
 
 - **`orchestrator.js`** — dono do `gameState` compartilhado e do "router" de telas (`showScreen`). É o único script carregado pelo HTML (`type="module"`), e no `DOMContentLoaded` chama `initMenu()` e `initGame()`.
 - **`menu.js`** — liga os botões *Criar Sala* / *Entrar na Sala* às funções de sinalização.

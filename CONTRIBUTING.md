@@ -3,14 +3,11 @@
 ## Ambiente
 
 ```bash
-cd math_arena
 go mod download
 go run main.go     # http://localhost:8080
 ```
 
-Não há build step no frontend: edite os arquivos em `math_arena/static/` e recarregue a página (use *hard reload* para evitar cache dos módulos).
-
-O protótipo `0.go` na raiz é legado — novas mudanças vão em `math_arena/`.
+Não há build step no frontend: edite os arquivos em `static/` e recarregue a página (use *hard reload* para evitar cache dos módulos).
 
 ## Padrões
 

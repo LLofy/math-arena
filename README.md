@@ -11,7 +11,6 @@ Jogo de duelo matemático 1x1 no navegador. Dois jogadores se conectam **peer-to
 Pré-requisito: Go 1.27+.
 
 ```bash
-cd math_arena
 go mod download
 go run main.go
 ```
@@ -27,30 +26,25 @@ Para jogar localmente, abra duas abas:
 Build de um binário:
 
 ```bash
-cd math_arena
-go build -o math_arena .
-./math_arena     # precisa ser executado com a pasta ./static ao lado
+go build -o math-arena .
+./math-arena     # precisa ser executado com a pasta ./static ao lado
 ```
 
 ## Estrutura do repositório
 
 ```
 .
-├── math_arena/              # versão atual, modularizada
-│   ├── main.go              # servidor Go: sinalização WebSocket + arquivos estáticos
-│   ├── go.mod / go.sum
-│   └── static/
-│       ├── index.html       # as três telas (menu, jogo, fim) e o CSS
-│       └── js/
-│           ├── orchestrator.js  # estado global, troca de telas, bootstrap
-│           ├── menu.js          # ações de criar/entrar em sala
-│           ├── network.js       # WebSocket de sinalização + WebRTC/DataChannel
-│           └── game.js          # contas, pontuação, renderização e fim de jogo
-├── 0.go                     # protótipo monolítico (servidor + HTML embutido) — legado
-└── go.mod / go.sum          # módulo `jogomatematica` do protótipo
+├── main.go                  # servidor Go: sinalização WebSocket + arquivos estáticos
+├── go.mod / go.sum
+├── static/
+│   ├── index.html           # as três telas (menu, jogo, fim) e o CSS
+│   └── js/
+│       ├── orchestrator.js  # estado global, troca de telas, bootstrap
+│       ├── menu.js          # ações de criar/entrar em sala
+│       ├── network.js       # WebSocket de sinalização + WebRTC/DataChannel
+│       └── game.js          # contas, pontuação, renderização e fim de jogo
+└── docs/                    # documentação
 ```
-
-O protótipo `0.go` é a versão anterior a tudo estar separado em módulos; ele é mantido só como referência histórica e **não** é o alvo de novas mudanças.
 
 ## Documentação
 

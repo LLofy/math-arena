@@ -1,6 +1,6 @@
 # Referência dos módulos do frontend
 
-Arquivos em `math_arena/static/js/`. Todos são ES Modules carregados a partir de `orchestrator.js` (único `<script type="module">` do `index.html`).
+Arquivos em `static/js/`. Todos são ES Modules carregados a partir de `orchestrator.js` (único `<script type="module">` do `index.html`).
 
 ## `orchestrator.js`
 

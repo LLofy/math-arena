@@ -24,7 +24,6 @@ Levantamento do código atual. Não são instruções de correção — servem p
 ## Projeto
 
 - Sem testes automatizados (nem Go nem frontend).
-- `math_arena.exe` e `math_arena.zip` estão versionados no repositório (~15 MB); já existe `.gitignore` para novos artefatos, mas os arquivos atuais continuam no histórico até serem removidos com `git rm --cached`.
-- Dois módulos Go convivem: `jogomatematica` na raiz (do protótipo `0.go`, que ainda declara `fyne` como dependência sem usá-la) e `jogomultiplayer` em `math_arena/`.
+- `math_arena.exe` e `math_arena.zip` foram removidos do índice, mas continuam no histórico do Git (~15 MB no clone).
 - `gorilla/websocket` aparece como `// indirect` no `go.mod`, embora seja dependência direta (`go mod tidy` corrige).
 - CSS embutido no `index.html`; não há folha de estilos separada.

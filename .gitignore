@@ -1,5 +1,5 @@
 # Binários compilados
-/math_arena/math_arena
+/math-arena
 *.exe
 *.dll
 *.so
