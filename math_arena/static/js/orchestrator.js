@@ -1,5 +1,5 @@
 import { initMenu } from './menu.js';
-import { initGame, startPhase } from './game.js';
+import { initGame, startPhase, renderGameUI } from './game.js';
 
 // Estado global compartilhado do jogo
 export const gameState = {
@@ -30,5 +30,11 @@ document.addEventListener("DOMContentLoaded", () => {
 // Função chamada quando a conexão P2P é estabelecida com sucesso
 export function onGameConnected() {
     showScreen("screen-game");
-    startPhase(1); // Inicia a fase 1
+
+    // Só o anfitrião sorteia a primeira conta; o desafiante espera o estado chegar pelo P2P
+    if (gameState.isHost) {
+        startPhase(1);
+    } else {
+        renderGameUI();
+    }
 }
