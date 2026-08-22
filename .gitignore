@@ -1,0 +1,13 @@
+# Binários compilados
+/math-arena
+*.exe
+*.dll
+*.so
+*.dylib
+
+# Empacotamentos
+*.zip
+
+# Testes e cobertura
+*.test
+*.out

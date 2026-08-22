@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Math Arena P2P Modular</title>
+    <!-- Aqui você pode colocar seus estilos CSS globais -->
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #090d16; color: #f8fafc; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .box { background: #131d31; padding: 35px; border-radius: 16px; box-shadow: 0 20px 40px rgba(0,0,0,0.5); width: 420px; text-align: center; border: 1px solid #1e293b; }
+        .hidden { display: none !important; }
+        input { padding: 12px; width: 85%; font-size: 16px; margin: 12px 0; border-radius: 8px; border: 1px solid #334155; background: #090d16; color: #fff; text-align: center; outline: none; }
+        button { background: #6366f1; color: white; border: none; padding: 12px 24px; font-size: 16px; border-radius: 8px; cursor: pointer; width: 90%; font-weight: bold; margin-top: 5px; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <!-- MENU -->
+        <div id="screen-menu">
+            <h2>⚡ Math Arena</h2>
+            <input type="text" id="room-code" placeholder="Código da Sala">
+            <button id="btn-host">Criar Sala</button>
+            <button id="btn-join" style="background: #10b981; margin-top: 10px;">Entrar na Sala</button>
+            <p id="net-status" style="font-size: 13px; color: #f43f5e; margin-top: 15px;"></p>
+        </div>
+
+        <!-- ARENA DE JOGO -->
+        <div id="screen-game" class="hidden">
+            <div>Fase / Rodada: <span id="round-num">1</span> / 8</div>
+            <div id="math-problem" style="font-size: 32px; color: #facc15; margin: 20px 0;">Carregando...</div>
+            <div>Você: <span id="my-score">0</span> | Oponente: <span id="rival-score">0</span></div>
+            <form id="game-form">
+                <input type="number" id="player-input" required placeholder="Sua resposta">
+                <button type="submit">Enviar</button>
+            </form>
+            <p id="game-feedback" style="font-size: 13px; min-height: 20px; margin-top: 10px; color: #f43f5e;"></p>
+        </div>
+
+        <!-- TELA FINAL -->
+        <div id="screen-end" class="hidden">
+            <h2>Fim de Batalha 🏆</h2>
+            <h1 id="winner-text" style="color: #10b981; margin: 25px 0;">---</h1>
+            <button onclick="location.reload()" style="background: #8b5cf6;">Jogar Novamente</button>
+        </div>
+    </div>
+
+    <!-- Carrega o Orquestrador como um Módulo JavaScript -->
+    <script type="module" src="./js/orchestrator.js"></script>
+</body>
+</html>
